@@ -106,6 +106,13 @@ def test_run_daily_digest_persists_completed_run(monkeypatch):
         article=ranked,
         summary_short="Humanoid robots enter warehouse pilot: measurable logistics deployment is becoming the real test.",
         why_it_matters="Shows buyers are evaluating robotics against concrete labor constraints rather than novelty.",
+        summary_markdown=(
+            "**Humanoid robots enter warehouse pilots with measurable logistics goals.**\n\n"
+            "- **What happened:** Warehouse operators are piloting humanoid robots.\n"
+            "- **Key detail:** The work is being measured against logistics deployment goals.\n"
+            "- **Signal:** Buyers are evaluating robotics against concrete labor constraints.\n\n"
+            "> **Why it matters:** Shows buyers are evaluating robotics against concrete labor constraints rather than novelty."
+        ),
     )
 
     monkeypatch.setattr("app.pipeline.discover_candidates", lambda now: [candidate])
@@ -135,6 +142,8 @@ def test_run_daily_digest_persists_completed_run(monkeypatch):
     assert run is not None
     assert run.status == "completed"
     assert len(run.selected_articles) == 1
+    assert run.selected_articles[0].summary_markdown is not None
+    assert "**What happened:**" in run.selected_articles[0].summary_markdown
     assert len(run.social_posts) == 1
     assert run.intro_summary == "A tight robotics-heavy morning."
     assert len(session.query(models.Run).all()) == 1
@@ -166,6 +175,13 @@ def test_run_daily_digest_force_creates_fresh_run(monkeypatch):
         article=ranked,
         summary_short="AI agents land in factory planning: operational software is absorbing agentic workflows.",
         why_it_matters="Shows agent products entering practical planning systems instead of isolated demos.",
+        summary_markdown=(
+            "**AI agents are landing in factory planning workflows.**\n\n"
+            "- **What happened:** Factory planning tools are absorbing agentic workflows.\n"
+            "- **Key detail:** The software is moving beyond isolated demos.\n"
+            "- **Signal:** AI products are entering practical operations.\n\n"
+            "> **Why it matters:** Shows agent products entering practical planning systems instead of isolated demos."
+        ),
     )
 
     monkeypatch.setattr("app.pipeline.discover_candidates", lambda now: [candidate])

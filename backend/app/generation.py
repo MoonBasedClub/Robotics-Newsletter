@@ -16,6 +16,7 @@ _StructuredResponse = TypeVar("_StructuredResponse", bound=BaseModel)
 class _GeneratedArticleSummary(BaseModel):
     summary_short: str
     why_it_matters: str
+    summary_markdown: str
 
 
 class _ArticleSummariesResponse(BaseModel):
@@ -87,6 +88,12 @@ def _summarize_articles_with_openai(selected_articles: list[RankedArticle]) -> l
             "style": {
                 "summary_short": "One sentence, 180-220 characters, dashboard-ready.",
                 "why_it_matters": "One sentence, 120-160 characters, focused on business, product, policy, or deployment implications.",
+                "summary_markdown": (
+                    "Markdown only. Use exactly this structure: a bold lead sentence; a blank line; "
+                    "three unordered list items labeled **What happened:**, **Key detail:**, and **Signal:**; "
+                    "a blank line; then a blockquote beginning with **Why it matters:**. "
+                    "Keep it factual, compact, and based only on the article text."
+                ),
             },
             "articles": [_ranked_article_payload(index, ranked) for index, ranked in enumerate(selected_articles, start=1)],
         },
@@ -101,6 +108,7 @@ def _summarize_articles_with_openai(selected_articles: list[RankedArticle]) -> l
                 article=ranked,
                 summary_short=_trim(generated.summary_short, 240),
                 why_it_matters=_trim(generated.why_it_matters, 180),
+                summary_markdown=_trim_markdown(generated.summary_markdown, 1200),
             )
         )
     return summaries
@@ -157,6 +165,12 @@ def _summarize_articles_fallback(selected_articles: list[RankedArticle]) -> list
                 article=ranked,
                 summary_short=_trim(summary_short, 220),
                 why_it_matters=_trim(why_it_matters, 160),
+                summary_markdown=_summary_markdown_fallback(
+                    lead=_trim(summary_short, 220),
+                    key_detail=_trim(lead, 180),
+                    signal=_trim(_category_signal(ranked), 180),
+                    why_it_matters=_trim(why_it_matters, 160),
+                ),
             )
         )
     return summaries
@@ -284,6 +298,47 @@ def _why_it_matters(ranked: RankedArticle) -> str:
     return "This helps show which AI products are crossing from experimentation into usable workflow adoption."
 
 
+def _category_signal(ranked: RankedArticle) -> str:
+    category = ranked.category
+    if category == "Robotics":
+        return "Robotics buyers are looking for measurable deployment value, not just lab or demo capability."
+    if category == "Funding":
+        return "Investor attention is clustering around AI and robotics categories with visible commercial pull."
+    if category == "Policy":
+        return "Regulatory movement can change deployment timelines and operating requirements quickly."
+    if category == "AI Research":
+        return "Research progress matters most when it can affect product capability, safety, or deployment cost."
+    return "AI product adoption is shifting toward tools that fit directly into real operating workflows."
+
+
+def _summary_markdown_fallback(
+    lead: str,
+    key_detail: str,
+    signal: str,
+    why_it_matters: str,
+) -> str:
+    return "\n\n".join(
+        [
+            f"**{lead}**",
+            "\n".join(
+                [
+                    f"- **What happened:** {lead}",
+                    f"- **Key detail:** {key_detail}",
+                    f"- **Signal:** {signal}",
+                ]
+            ),
+            f"> **Why it matters:** {why_it_matters}",
+        ]
+    )
+
+
 def _trim(text: str, limit: int) -> str:
     text = " ".join(text.split())
+    return text if len(text) <= limit else text[: limit - 3].rstrip() + "..."
+
+
+def _trim_markdown(text: str, limit: int) -> str:
+    text = "\n".join(line.rstrip() for line in text.strip().splitlines())
+    while "\n\n\n" in text:
+        text = text.replace("\n\n\n", "\n\n")
     return text if len(text) <= limit else text[: limit - 3].rstrip() + "..."

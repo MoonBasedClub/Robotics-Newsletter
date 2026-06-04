@@ -55,6 +55,13 @@ def test_summarize_articles_uses_openai_structured_outputs(monkeypatch):
                     generation._GeneratedArticleSummary(
                         summary_short="Humanoid robots are entering warehouse pilots with measurable operating goals.",
                         why_it_matters="This points to robotics buyers evaluating deployment value against concrete labor constraints.",
+                        summary_markdown=(
+                            "**Humanoid robots are entering warehouse pilots with measurable operating goals.**\n\n"
+                            "- **What happened:** Operators are testing humanoid robots in live warehouse workflows.\n"
+                            "- **Key detail:** The pilots are tied to throughput goals and labor constraints.\n"
+                            "- **Signal:** Robotics buyers are measuring practical deployment value.\n\n"
+                            "> **Why it matters:** This points to robotics buyers evaluating deployment value against concrete labor constraints."
+                        ),
                     )
                 ]
             )
@@ -67,6 +74,8 @@ def test_summarize_articles_uses_openai_structured_outputs(monkeypatch):
 
     assert summaries[0].summary_short.startswith("Humanoid robots are entering")
     assert summaries[0].why_it_matters.startswith("This points to robotics buyers")
+    assert summaries[0].summary_markdown is not None
+    assert "**What happened:**" in summaries[0].summary_markdown
     assert client.responses.calls[0]["model"] == "gpt-5.4-mini"
     assert client.responses.calls[0]["text_format"] is generation._ArticleSummariesResponse
 
@@ -113,6 +122,8 @@ def test_generation_falls_back_without_openai_api_key(monkeypatch):
     posts = generation.generate_social_posts(summaries)
 
     assert summaries[0].summary_short.startswith("Humanoid robots enter warehouse pilot:")
+    assert summaries[0].summary_markdown is not None
+    assert summaries[0].summary_markdown.startswith("**Humanoid robots enter warehouse pilot:")
     assert intro.startswith("Today's brief clusters around Robotics")
     assert len(posts) >= 1
 

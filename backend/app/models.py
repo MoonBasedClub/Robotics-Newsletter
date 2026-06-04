@@ -63,6 +63,7 @@ class SelectedArticle(Base):
     category: Mapped[str] = mapped_column(String(64), index=True)
     summary_short: Mapped[str] = mapped_column(Text)
     why_it_matters: Mapped[str] = mapped_column(Text)
+    summary_markdown: Mapped[str | None] = mapped_column(Text, nullable=True)
     article_rank: Mapped[int] = mapped_column(Integer)
 
     run: Mapped[Run] = relationship(back_populates="selected_articles")

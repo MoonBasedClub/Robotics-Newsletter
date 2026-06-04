@@ -54,6 +54,13 @@ def _seed_session():
             category="AI Product",
             summary_short="Operational AI products are converging on workflow execution.",
             why_it_matters="Signals buyers want AI that acts inside existing operating systems.",
+            summary_markdown=(
+                "**Operational AI products are converging on workflow execution.**\n\n"
+                "- **What happened:** AI agents are landing in operations software.\n"
+                "- **Key detail:** The product work focuses on existing operating systems.\n"
+                "- **Signal:** Buyers want AI that can act inside real workflows.\n\n"
+                "> **Why it matters:** Signals buyers want AI that acts inside existing operating systems."
+            ),
             article_rank=1,
         )
     )
@@ -86,6 +93,7 @@ def test_runs_api_returns_latest_and_archive():
     latest_data = latest_response.json()["data"]
     assert latest_data["status"] == "completed"
     assert len(latest_data["selected_articles"]) == 1
+    assert latest_data["selected_articles"][0]["summary_markdown"].startswith("**Operational AI")
 
     assert detail_response.status_code == 200
     assert detail_response.json()["data"]["social_posts"][0]["ordinal"] == 1

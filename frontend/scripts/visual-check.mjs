@@ -23,6 +23,8 @@ const run = {
         "Operators are testing humanoid robots in live warehouse workflows after months of controlled demos.",
       why_it_matters:
         "Signals where physical automation is finding operational pull instead of demo-only attention.",
+      summary_markdown:
+        "**Operators are testing humanoid robots in live warehouse workflows after months of controlled demos.**\n\n- **What happened:** Warehouse teams are moving humanoid robot trials from controlled demos into live operations.\n- **Key detail:** The pilots are being measured against throughput, safety, and labor-fit goals.\n- **Signal:** Robotics buyers are asking vendors to prove deployment value under real operating constraints.\n\n> **Why it matters:** Signals where physical automation is finding operational pull instead of demo-only attention.",
       article_rank: 1
     },
     {
@@ -37,6 +39,8 @@ const run = {
         "A new release adds asynchronous review flows for teams managing larger codebases.",
       why_it_matters:
         "Shows AI product work moving from chat surfaces toward persistent software operations.",
+      summary_markdown:
+        "**A new release adds asynchronous review flows for teams managing larger codebases.**\n\n- **What happened:** The coding assistant now supports autonomous review mode for software teams.\n- **Key detail:** The workflow is designed for larger repositories and delayed human review cycles.\n- **Signal:** AI product work is shifting from chat surfaces toward persistent development operations.\n\n> **Why it matters:** Shows AI product work moving from chat surfaces toward persistent software operations.",
       article_rank: 2
     },
     {
@@ -51,6 +55,8 @@ const run = {
         "The draft rules would require faster disclosure of major safety and reliability incidents.",
       why_it_matters:
         "Raises the compliance floor for organizations deploying frontier models in production.",
+      summary_markdown:
+        "**The draft rules would require faster disclosure of major safety and reliability incidents.**\n\n- **What happened:** Regulators proposed new reporting requirements for model incidents.\n- **Key detail:** The disclosure window would narrow for organizations deploying frontier systems.\n- **Signal:** AI policy is moving closer to operational reporting and production accountability.\n\n> **Why it matters:** Raises the compliance floor for organizations deploying frontier models in production.",
       article_rank: 3
     }
   ],

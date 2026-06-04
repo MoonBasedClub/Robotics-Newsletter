@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, Route, Routes, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import ReactMarkdown from "react-markdown";
 import {
   ArrowLeft,
   Check,
@@ -53,6 +54,8 @@ const categoryClassName: Record<ArticleCategory, string> = {
   Funding: "category-funding",
   Policy: "category-policy"
 };
+
+const markdownAllowedElements = ["p", "strong", "em", "ul", "li", "blockquote"] as const;
 
 function useTheme(): [Theme, () => void] {
   const [theme, setTheme] = useState<Theme>(() => {
@@ -360,6 +363,8 @@ interface StoryCardProps {
 }
 
 function StoryCard({ article, featured = false }: StoryCardProps) {
+  const summaryMarkdown = article.summary_markdown ?? buildSummaryMarkdownFallback(article);
+
   return (
     <article className={`story-card ${featured ? "featured" : ""}`}>
       <div className="story-rank">#{article.article_rank}</div>
@@ -370,11 +375,7 @@ function StoryCard({ article, featured = false }: StoryCardProps) {
           <Badge className={categoryClassName[article.category]}>{article.category}</Badge>
         </div>
         <h2>{article.title}</h2>
-        <p>{article.summary_short}</p>
-        <div className="why-block">
-          <span>Why it matters</span>
-          <p>{article.why_it_matters}</p>
-        </div>
+        <MarkdownProse markdown={summaryMarkdown} />
         <a className="source-link" href={article.canonical_url} target="_blank" rel="noreferrer">
           Read source
           <ExternalLink size={16} aria-hidden="true" />
@@ -382,6 +383,44 @@ function StoryCard({ article, featured = false }: StoryCardProps) {
       </div>
     </article>
   );
+}
+
+function MarkdownProse({ markdown }: { markdown: string }) {
+  return (
+    <div className="markdown-prose">
+      <ReactMarkdown allowedElements={[...markdownAllowedElements]} skipHtml>
+        {markdown}
+      </ReactMarkdown>
+    </div>
+  );
+}
+
+function buildSummaryMarkdownFallback(article: SelectedArticle): string {
+  return [
+    `**${article.summary_short}**`,
+    [
+      `- **What happened:** ${article.summary_short}`,
+      `- **Key detail:** ${article.summary_short}`,
+      `- **Signal:** ${categorySignal(article.category)}`
+    ].join("\n"),
+    `> **Why it matters:** ${article.why_it_matters}`
+  ].join("\n\n");
+}
+
+function categorySignal(category: ArticleCategory): string {
+  if (category === "Robotics") {
+    return "Robotics buyers are looking for measurable deployment value, not just lab or demo capability.";
+  }
+  if (category === "Funding") {
+    return "Investor attention is clustering around AI and robotics categories with visible commercial pull.";
+  }
+  if (category === "Policy") {
+    return "Regulatory movement can change deployment timelines and operating requirements quickly.";
+  }
+  if (category === "AI Research") {
+    return "Research progress matters most when it can affect product capability, safety, or deployment cost.";
+  }
+  return "AI product adoption is shifting toward tools that fit directly into real operating workflows.";
 }
 
 function SocialPostsPanel({ posts }: { posts: SocialPost[] }) {

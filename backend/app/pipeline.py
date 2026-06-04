@@ -86,6 +86,7 @@ def run_daily_digest(
                     category=summary.article.category,
                     summary_short=summary.summary_short,
                     why_it_matters=summary.why_it_matters,
+                    summary_markdown=summary.summary_markdown,
                     article_rank=ordinal,
                 )
             )

@@ -36,6 +36,7 @@ class ArticleSummary:
     article: RankedArticle
     summary_short: str
     why_it_matters: str
+    summary_markdown: str | None = None
 
 
 @dataclass(slots=True)

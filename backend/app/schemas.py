@@ -27,6 +27,7 @@ class SelectedArticleRead(BaseModel):
     category: str
     summary_short: str
     why_it_matters: str
+    summary_markdown: str | None
     article_rank: int
 
 

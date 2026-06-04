@@ -507,6 +507,73 @@ summary:focus-visible {
   line-height: 1.6;
 }
 
+.markdown-prose {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 74ch;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.markdown-prose > * {
+  margin: 0;
+}
+
+.markdown-prose p {
+  margin: 0;
+}
+
+.markdown-prose p:first-child {
+  color: var(--text-primary);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.markdown-prose strong {
+  color: var(--text-primary);
+  font-weight: 800;
+}
+
+.markdown-prose ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.markdown-prose li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.markdown-prose li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 50%;
+  background: var(--brand-primary);
+}
+
+.markdown-prose blockquote {
+  margin: 0.1rem 0 0;
+  border-left: 3px solid var(--brand-primary);
+  border-radius: 0 var(--radius-base) var(--radius-base) 0;
+  background: color-mix(in srgb, var(--brand-primary) 8%, transparent);
+  color: var(--text-secondary);
+  padding: 0.85rem 1rem;
+}
+
+.markdown-prose blockquote p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
 .why-block {
   border-left: 3px solid var(--brand-primary);
   background: color-mix(in srgb, var(--brand-primary) 8%, transparent);

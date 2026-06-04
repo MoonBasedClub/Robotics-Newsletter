@@ -55,6 +55,7 @@ export interface SelectedArticle {
   category: ArticleCategory;
   summary_short: string;
   why_it_matters: string;
+  summary_markdown: string | null;
   article_rank: number;
 }
 
